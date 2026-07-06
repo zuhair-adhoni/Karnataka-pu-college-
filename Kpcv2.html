@@ -1,0 +1,606 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Karnataka PU College | Gadag</title>  
+<link rel="preconnect" href="https://fonts.googleapis.com">  
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">  
+<style>  
+  :root {  
+    --bg-dark: #070913;        
+    --bg-panel: #0E1326;       
+    --accent: #2563EB;         
+    --accent-glow: rgba(37, 99, 235, 0.15);
+    --text-pure: #F8FAFC;      
+    --text-muted: #94A3B8;     
+    --border-line: #1E293B;    
+    --radius-box: 6px;  
+  }  
+  
+  *{margin:0;padding:0;box-sizing:border-box;}  
+  html{scroll-behavior:smooth;}  
+  body{  
+    font-family:'Plus Jakarta Sans', sans-serif;  
+    background:var(--bg-dark);  
+    color:var(--text-pure);  
+    line-height:1.6;  
+    -webkit-font-smoothing:antialiased;
+  }  
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:700; color:#fff;}  
+  a{color:inherit;text-decoration:none;}  
+  ul{list-style:none;}  
+  
+  .container{width:90%;max-width:1140px;margin:0 auto;}  
+  
+  .tech-tag {
+    display:inline-flex;
+    align-items:center;
+    border:1px solid var(--accent);
+    background:var(--accent-glow);
+    color:#fff;
+    font-size:0.7rem;
+    font-weight:700;
+    padding:4px 12px;
+    border-radius:4px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:20px;
+  }
+
+  /* ===== FIXED HEADER SYSTEM ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--bg-dark);
+    border-bottom:1px solid var(--border-line);
+  }
+  .navwrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+    position:relative;z-index:102;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .seal{
+    width:38px;height:38px;background:#fff;color:var(--bg-dark);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1.05rem;border-radius:var(--radius-box);
+  }
+  .brand-text .name{font-size:1.1rem;font-weight:700;letter-spacing:-0.01em;}
+  .brand-text .tag{font-size:0.65rem;color:var(--text-muted);margin-top:1px;}
+  
+  nav ul{display:flex;align-items:center;gap:28px;}
+  nav a{color:var(--text-pure);font-size:0.88rem;font-weight:600;}
+  nav a:hover{color:var(--accent);}
+  
+  .navcta{
+    border:1px solid var(--accent);background:var(--accent);
+    padding:8px 18px;border-radius:4px;font-weight:700;text-align:center;
+  }
+  .navcta:hover{background:transparent;color:var(--accent);}
+  
+  .burger{
+    display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;
+    position:relative;z-index:105;
+  }
+  .burger span{width:22px;height:2px;background:#fff;display:block;transition:0.3s;}
+
+  @media(max-width:900px){
+    nav{
+      position:fixed;top:0;left:0;right:0;bottom:0;
+      background:var(--bg-dark);
+      transform:translateX(100%);
+      transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+      padding:100px 5% 40px;
+      z-index:101;
+      overflow-y:auto;
+    }
+    nav.open{transform:translateX(0);}
+    nav ul{flex-direction:column;align-items:stretch;gap:15px;}
+    nav a{font-size:1.1rem;display:block;padding:12px 0;border-bottom:1px solid var(--border-line);color:#fff;}
+    .navcta{margin-top:15px;background:var(--accent);border-color:var(--accent);}
+    .burger{display:flex;}
+  }
+
+  /* ===== FIXED NOTICE TICKER ===== */
+  .noticebar{
+    background:var(--bg-panel);color:#fff;
+    display:flex;align-items:center;overflow:hidden;
+    border-bottom:1px solid var(--border-line);
+    font-size:0.8rem;
+    position:relative;
+    z-index:10;
+  }
+  .noticebar .label{
+    background:var(--accent);
+    padding:10px 20px;
+    flex-shrink:0;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:0.7rem;
+    letter-spacing:0.05em;
+    position:relative;
+    z-index:12;
+    box-shadow: 8px 0 15px rgba(7, 9, 19, 0.5);
+  }
+  .ticker-track{
+    display:flex;white-space:nowrap;
+    animation:scroll 32s linear infinite;
+    position:relative;
+    z-index:11;
+  }
+  .ticker-track span{padding:0 30px;color:var(--text-muted);}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* ===== HERO SYSTEM ===== */
+  .hero{padding:100px 0 120px;border-bottom:1px solid var(--border-line);position:relative;z-index:1;}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center;}
+  .hero h1{font-size:clamp(2.5rem, 5vw, 4rem);line-height:1.05;margin-bottom:24px;letter-spacing:-0.02em;}
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero p.lead{color:var(--text-muted);font-size:1.1rem;margin-bottom:36px;max-width:540px;}
+  .btnrow{display:flex;gap:16px;}
+  .btn{padding:14px 28px;font-weight:700;font-size:0.92rem;border-radius:4px;transition:.2s;text-align:center;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{opacity:0.9;}
+  .btn-outline{border:1px solid var(--border-line);color:#fff;}
+  .btn-outline:hover{background:var(--bg-panel);border-color:var(--text-muted);}
+
+  .statcard{
+    background:var(--bg-panel);border:1px solid var(--border-line);
+    padding:20px;border-radius:var(--radius-box);
+  }
+  .statcard .row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 10px;border-bottom:1px solid var(--border-line);
+  }
+  .statcard .row:last-child{border-bottom:none;}
+  .statcard .num{font-size:2.2rem;font-weight:700;color:#fff;font-family:'Space Grotesk', sans-serif;}
+  .statcard .lbl{font-size:0.78rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;}
+
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px;}.hero{padding:60px 0 80px;}}
+
+  /* ===== SECTIONS GENERIC ===== */
+  section{padding:100px 0;border-bottom:1px solid var(--border-line);position:relative;z-index:1;}
+  .sec-head{margin-bottom:60px;}
+  .sec-head h2{font-size:clamp(1.8rem, 4vw, 2.6rem);letter-spacing:-0.01em;}
+  .sec-head p{color:var(--text-muted);margin-top:12px;font-size:1.05rem;}
+
+  /* ===== PATTERN GRID: ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .about-grid p{color:var(--text-muted);margin-bottom:24px;font-size:1.05rem;}
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .pillar{
+    background:var(--bg-panel);border:1px solid var(--border-line);
+    padding:24px;border-radius:var(--radius-box);
+  }
+  .pillar h4{font-size:1.1rem;margin:12px 0 6px;}
+  .pillar p{font-size:0.88rem;color:var(--text-muted);}
+  .pillar .n{color:var(--accent);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+
+  /* ===== MODULAR STREAMS GRID ===== */
+  .dept-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .dept-card{
+    background:var(--bg-panel);padding:32px;
+    border:1px solid var(--border-line);border-radius:var(--radius-box);
+  }
+  .dept-card:hover{border-color:var(--accent);}
+  .dept-code{
+    display:inline-block;border:1px solid var(--border-line);
+    font-size:0.7rem;font-weight:700;padding:3px 8px;border-radius:3px;
+    margin-bottom:16px;color:var(--text-muted);text-transform:uppercase;
+  }
+  .dept-card h3{font-size:1.3rem;margin-bottom:10px;}
+  .dept-card p{font-size:0.92rem;color:var(--text-muted);}
+  @media(max-width:750px){.dept-grid{grid-template-columns:1fr;}}
+  /* ===== FACULTY WITH IMAGE CHANNELS BLOCK ===== */
+  .fac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .fac-card{
+    background:var(--bg-panel);border:1px solid var(--border-line);
+    border-radius:var(--radius-box);padding:24px;text-align:center;
+  }
+  .fac-photo-placeholder{
+    width:70px;height:70px;background:var(--border-line);
+    margin:0 auto 16px;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;font-weight:700;color:var(--text-muted);
+  }
+  .fac-card h4{font-size:1.05rem;margin-bottom:4px;}
+  .fac-card .role{font-size:0.75rem;color:var(--accent);font-weight:700;margin-bottom:12px;text-transform:uppercase;}
+  .fac-card p{font-size:0.85rem;color:var(--text-muted);}
+  @media(max-width:900px){.fac-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.fac-grid{grid-template-columns:1fr;}}
+
+  /* ===== ADMISSIONS PROCESS MODULE ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:50px;}
+  .step{
+    background:var(--bg-panel);border:1px solid var(--border-line);
+    padding:24px;border-radius:var(--radius-box);
+  }
+  .step .idx{font-size:0.75rem;font-weight:700;color:var(--accent);display:block;margin-bottom:6px;}
+  .step h4{margin-bottom:6px;font-size:1.05rem;}
+  .step p{font-size:0.85rem;color:var(--text-muted);}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.steps{grid-template-columns:1fr;}}
+
+  .admit-form{
+    background:var(--bg-panel);border:1px solid var(--border-line);
+    padding:40px;border-radius:var(--radius-box);
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  }
+  .admit-form .full{grid-column:1/-1;}
+  .field label{display:block;font-size:0.8rem;font-weight:600;color:var(--text-pure);margin-bottom:8px;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 16px;background:var(--bg-dark);
+    border:1px solid var(--border-line);color:#fff;
+    border-radius:4px;font-family:inherit;font-size:0.95rem;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--accent);
+  }
+  .field small.err{color:#EF4444;font-size:0.8rem;display:none;margin-top:6px;}
+  .field.invalid small.err{display:block;}
+  .field.invalid input,.field.invalid select{border-color:#EF4444;}
+  
+  .submitbtn{
+    grid-column:1/-1;background:var(--accent);color:#fff;border:none;
+    padding:16px;font-weight:700;font-size:0.95rem;cursor:pointer;border-radius:4px;
+  }
+  
+  .form-success{
+    display:none;grid-column:1/-1;background:rgba(16, 185, 129, 0.1);border:1px solid #10B981;color:#10B981;
+    padding:16px;border-radius:4px;font-size:0.95rem;text-align:center;font-weight:600;
+  }
+  @media(max-width:720px){.admit-form{grid-template-columns:1fr;padding:24px;}}
+
+  /* ===== IMAGELESS DYNAMIC GALLERY ===== */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .gal-item{
+    aspect-ratio:4/3;background:var(--bg-panel);
+    border:1px solid var(--border-line);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--text-muted);font-weight:600;font-size:0.9rem;
+    border-radius:4px;
+  }
+  .gal-item:hover{border-color:var(--accent);color:#fff;}
+  @media(max-width:900px){.gal-grid{grid-template-columns:1fr 1fr;}}
+
+  /* ===== CONTACT GRID PATTERN ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;}
+  .contact-info{display:flex;flex-direction:column;gap:16px;justify-content:center;}
+  .contact-info .row{
+    background:var(--bg-panel);padding:24px;
+    border-radius:4px;border:1px solid var(--border-line);
+  }
+  .contact-info .row .k{font-size:0.7rem;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:4px;}
+  .contact-info .row .v{color:#fff;font-size:0.95rem;font-weight:600;}
+  
+  .cform{display:flex;flex-direction:column;gap:16px;}
+  .cform input,.cform textarea{
+    padding:14px;border:1px solid var(--border-line);
+    background:var(--bg-panel);border-radius:4px;color:#fff;font-family:inherit;
+  }
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);}
+  .cform button{
+    background:#fff;color:var(--bg-dark);border:none;padding:14px;font-weight:700;
+    cursor:pointer;border-radius:4px;
+  }
+  .cform button:hover{background:var(--accent);color:#fff;}
+  .cform .csuccess{display:none;background:rgba(16, 185, 129, 0.1);border:1px solid #10B981;color:#10B981;padding:12px;font-size:0.9rem;border-radius:4px;text-align:center;}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:40px;}}
+
+  /* ===== FOOTER SYSTEM ===== */
+  footer{background:#04060C;color:var(--text-muted);padding:80px 0 30px;border-top:1px solid var(--border-line);position:relative;z-index:1;}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:60px;}
+  footer h4{color:#fff;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:20px;}
+  footer p{font-size:0.9rem;}
+  footer ul li{margin-bottom:12px;font-size:0.9rem;}
+  footer ul li a{color:var(--text-muted);}
+  footer ul li a:hover{color:#fff;}
+  .foot-bottom{
+    border-top:1px solid var(--border-line);padding-top:30px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:0.85rem;
+  }
+</style>
+</head>  
+<body>  
+
+<header>  
+  <div class="container navwrap">  
+    <div class="brand">  
+      <div class="seal">KP</div>  
+      <div class="brand-text">  
+        <div class="name">Karnataka PU College</div>  
+        <div class="tag">Est. 2016 · Gadag Campus</div>  
+      </div>  
+    </div>  
+    <nav id="mainNav">  
+      <ul>  
+        <li><a href="#about">About</a></li>  
+        <li><a href="#departments">Streams</a></li>  
+        <li><a href="#faculty">Faculty Team</a></li>  
+        <li><a href="#admissions">Admissions</a></li>  
+        <li><a href="#gallery">Gallery</a></li>  
+        <li><a href="#contact">Contact</a></li>  
+        <li><a href="#admissions" class="navcta">Apply Now</a></li>  
+      </ul>  
+    </nav>  
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu">  
+      <span></span><span style="margin:5px 0;"></span><span></span>  
+    </button>  
+  </div>  
+</header>  
+
+<div class="noticebar">  
+  <div class="label">Announcements</div>  
+  <div class="ticker-track" id="tickerTrack">  
+    <span>1st &amp; 2nd PUC mid-term examinations scheduled from 21 July 2026</span>  
+    <span>Merit scholarship application system closes on 15 July 2026</span>  
+    <span>Special competitive test matrix registration lines open online</span>  
+  </div>  
+</div>  
+
+<section class="hero">  
+  <div class="container hero-grid">  
+    <div>  
+      <span class="tech-tag">Mundargi Road, Gadag</span>
+      <h1>Shaping intellect.<em> Building paths.</em></h1>  
+      <p class="lead">Karnataka PU College Gadag combines comprehensive state pre-university boards learning alongside aggressive synchronized diagnostic modules for KCET, NEET, and JEE tracks.</p>  
+      <div class="btnrow">  
+        <a href="#admissions" class="btn btn-primary">Start Registration</a>  
+        <a href="#departments" class="btn btn-outline">Explore Combinations</a>  
+      </div>  
+    </div>  
+    <div class="statcard">  
+      <div class="row"><span class="lbl">Active Enrollment</span><span class="num">1,800+</span></div>  
+      <div class="row"><span class="lbl">Academic Advisors</span><span class="num">85</span></div>  
+      <div class="row"><span class="lbl">Available Tracks</span><span class="num">4</span></div>  
+      <div class="row"><span class="lbl">Distinction Standing</span><span class="num">94%</span></div>  
+    </div>  
+  </div>  
+</section>  
+
+<section id="about">  
+  <div class="container about-grid">  
+    <div>  
+      <span class="tech-tag">Foundational Matrix</span>
+      <h2>A decade of academic precision.</h2>  
+      <p>Operating efficiently since 2016 from Gadag, the college creates clean instructional frameworks designed to safely transition secondary level students into elite technical spheres.</p>  
+      <p>We actively filter clutter to focus deep onto algorithmic execution steps across raw core sciences and analytics platforms.</p>  
+    </div>  
+    <div class="pillars">  
+      <div class="pillar"><div class="n">// 01</div><h4>State Sanctioned</h4><p>Approved under statutory guidelines of Department of Pre-University Education, Karnataka.</p></div>  
+      <div class="pillar"><div class="n">// 02</div><h4>Dual Alignment</h4><p>Board topics systematically coupled onto rapid-response objective test paradigms.</p></div>  
+      <div class="pillar"><div class="n">// 03</div><h4>Advanced Modules</h4><p>Spacious fully loaded functional analytical test environments on site.</p></div>  
+      <div class="pillar"><div class="n">// 04</div><h4>High Metric Output</h4><p>Consistently capturing strong performance positions state-wide year after year.</p></div>  
+    </div>  
+  </div>  
+</section>  
+
+<section id="departments">  
+  <div class="container">  
+    <div class="sec-head">  
+      <span class="tech-tag">Syllabus Branches</span>
+      <h2>Core Combinations</h2>  
+      <p>Clean structural subject options built to target premium validation testing boards.</p>  
+    </div>  
+    <div class="dept-grid">  
+      <div class="dept-card"><span class="dept-code">PCMB · Science</span><h3>Physics, Chemistry, Math, Biology</h3><p>Engineered clean for aspirants seeking entry loops into premium medical, clinical research and biotechnology fields.</p></div>  
+      <div class="dept-card"><span class="dept-code">PCMC · Science</span><h3>Physics, Chemistry, Math, Comp. Sci</h3><p>Tailored directly for technical streams, systems development, and data architecture tracks.</p></div>  
+      <div class="dept-card"><span class="dept-code">CEBA · Commerce</span><h3>Computer, Econ, Biz Studies, Accountancy</h3><p>High level track focusing onto systemic corporate administration, banking law, and analytics counters.</p></div>  
+      <div class="dept-card"><span class="dept-code">HEPS · Arts</span><h3>History, Economics, Pol. Science, Sociology</h3><p>Balanced systemic approach ideal for civil evaluation frameworks, journalism, and public policy tracks.</p></div>  
+    </div>  
+  </div>  
+</section>  
+
+<section id="faculty">  
+  <div class="container">  
+    <div class="sec-head">  
+      <span class="tech-tag">Leadership &amp; Advisory</span>
+      <h2>Academic Mentors</h2>  
+      <p>Senior conceptual analysts managing instruction layers. Additional faculty profiles to follow with photo updates.</p>  
+    </div>  
+    <div class="fac-grid">  
+      <div class="fac-card"><div class="fac-photo-placeholder">FP</div><h4>Fatima Panibhand</h4><div class="role">Principal / Director</div><p>Head of Institutions managing baseline instructional directives and administrative loops across Gadag region.</p></div>  
+      <div class="fac-card"><div class="fac-photo-placeholder">--</div><h4>Faculty Position 02</h4><div class="role">Senior Mentor</div><p>Profile metrics and image channels processing for next system deployment update.</p></div>  
+      <div class="fac-card"><div class="fac-photo-placeholder">--</div><h4>Faculty Position 03</h4><div class="role">Senior Mentor</div><p>Profile metrics and image channels processing for next system deployment update.</p></div>  
+      <div class="fac-card"><div class="fac-photo-placeholder">--</div><h4>Faculty Position 04</h4><div class="role">Senior Mentor</div><p>Profile metrics and image channels processing for next system deployment update.</p></div>  
+    </div>  
+  </div>  
+</section>  
+
+<section id="admissions">  
+  <div class="container">  
+    <div class="sec-head">  
+      <span class="tech-tag">Enrollment Desk 2026</span>
+      <h2>Registration Protocols</h2>  
+      <p>Processing channels are actively logging batch entries up through 31 July 2026.</p>  
+    </div>  
+    <div class="steps">  
+      <div class="step"><span class="idx">01 / LOG DATA</span><h4>Upload Records</h4><p>File essential performance indexes alongside certified 10th standard cards.</p></div>  
+      <div class="step"><span class="idx">02 / MATCH</span><h4>Allotment Check</h4><p>Interactive metric evaluation to map student choice requests onto ideal combinations.</p></div>  
+      <div class="step"><span class="idx">03 / VERIFY</span><h4>Certificates Check</h4><p>Submit essential validation entries, Transfer Papers, and primary files.</p></div>  
+      <div class="step"><span class="idx">04 / SECURE</span><h4>Seat Confirmation</h4><p>Validate and finalize allocation blocks smoothly via integrated payment nodes.</p></div>  
+    </div>  
+    
+    <form class="admit-form" id="admitForm" novalidate>  
+      <div class="field" data-req>  
+        <label for="fname">Applicant Name</label>  
+        <input type="text" id="fname" name="fname">  
+        <small class="err">Please input applicant full name query.</small>
+      </div>
+      <div class="field" data-req>
+        <label for="email">Communication Email</label>
+        <input type="email" id="email" name="email">
+        <small class="err">Please supply valid digital destination index.</small>
+      </div>
+      <div class="field" data-req>
+        <label for="phone">Contact Line</label>
+        <input type="tel" id="phone" name="phone">
+        <small class="err">Phone trace digits missing.</small>
+      </div>
+      <div class="field" data-req>
+        <label for="course">Target Branch Combination</label>
+        <select id="course" name="course">
+          <option value="">Select Stream Combination</option>
+          <option>PCMB (Science)</option>
+          <option>PCMC (Science)</option>
+          <option>CEBA (Commerce)</option>
+          <option>HEPS (Arts)</option>
+        </select>
+        <small class="err">Please define allocation path target.</small>
+      </div>
+      <div class="field full">
+        <label for="message">10th Board Identity / Consolidated Metrics Summary</label>
+        <textarea id="message" rows="5"></textarea>
+      </div>
+      <div class="form-success" id="successBox">
+        ✔ Form payload verified and successfully saved onto college servers.
+      </div>
+      <button type="submit" class="submitbtn">Submit Matriculation Details</button>
+    </form>  
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="sec-head">
+      <span class="tech-tag">Asset Visuals</span>
+      <h2>Infrastructure Grid</h2>
+      <p>Clean structural units mapping campus locations. Real graphic assets pending integration.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item">[ Campus Hub ]</div>
+      <div class="gal-item">[ Library Unit ]</div>
+      <div class="gal-item">[ Physics Lab ]</div>
+      <div class="gal-item">[ Chemistry Center ]</div>
+      <div class="gal-item">[ Sports Arena ]</div>
+      <div class="gal-item">[ Seminar Block ]</div>
+      <div class="gal-item">[ Computing Core ]</div>
+      <div class="gal-item">[ Assembly Wing ]</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div class="row">
+        <div class="k">College Coordinates</div>
+        <div class="v">Mundargi Road, Near Shivananda Nagar, Gadag, Karnataka 582101</div>
+      </div>
+      <div class="row">
+        <div class="k">Inquiry Wire</div>
+        <div class="v">+91 98765 43210</div>
+      </div>
+      <div class="row">
+        <div class="k">Digital Registrar</div>
+        <div class="v">admissions@karnatakapucollege.edu.in</div>
+      </div>
+    </div>
+    <form class="cform">
+      <input type="text" placeholder="Sender Identity">
+      <input type="email" placeholder="Email Destination">
+      <textarea rows="5" placeholder="Message Body"></textarea>
+      <div class="csuccess">Data transmission successful.</div>
+      <button type="submit">Dispatch Query</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Karnataka PU College</h4>
+        <p>Providing high efficiency conceptual pipelines across Gadag administrative block since 2016.</p>
+      </div>
+      <div>
+        <h4>Syllabus Tracks</h4>
+        <ul>
+          <li><a href="#about">Core Infrastructure</a></li>
+          <li><a href="#departments">Science Grid</a></li>
+          <li><a href="#departments">Commerce Arrays</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Systems Desk</h4>
+        <ul>
+          <li><a href="#admissions">Online Channels</a></li>
+          <li><a href="#">Fee Arrays</a></li>
+          <li><a href="#">Prospectus 2026</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help Desk</h4>
+        <ul>
+          <li>+91 98765 43210</li>
+          <li>info@karnatakapucollege.edu.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Karnataka PU College - Gadag. All rights reserved.</span>
+      <span>Cyber-minimalist Architecture ⚡</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const burger=document.getElementById("burgerBtn");
+const nav=document.getElementById("mainNav");
+burger?.addEventListener("click",()=>{ nav.classList.toggle("open"); });
+
+const form=document.getElementById("admitForm");
+form?.addEventListener("submit", async function(e){
+  e.preventDefault();
+  let valid=true;
+  
+  // Validation Check
+  form.querySelectorAll("[data-req]").forEach(field=>{
+    const input=field.querySelector("input,select");
+    if(!input.value.trim()){
+      field.classList.add("invalid");
+      valid=false;
+    }else{
+      field.classList.remove("invalid");
+    }
+  });
+
+  // Agar saare fields sahi bhare hain toh data backend ko bhejega
+  if(valid){
+    const formData = {
+      fname: document.getElementById("fname").value,
+      email: document.getElementById("email").value,
+      phone: document.getElementById("phone").value,
+      course: document.getElementById("course").value,
+      message: document.getElementById("message").value
+    };
+
+    try {
+      // ⚠️ IMPORTANT: Jab hum backend online live karenge, toh is 'http://localhost:5000' ki jagah render ka link aayega.
+      const response = await fetch('http://localhost:5000/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+
+      if(result.success) {
+        document.getElementById("successBox").style.display="block";
+        form.reset(); // Success hone par form khali ho jayega
+      } else {
+        alert("❌ Server issue: Data save nahi ho paya.");
+      }
+    } catch (error) {
+      console.error("Backend connection error:", error);
+      // Abhi aap bina server chalu kiye test karoge toh ye alert aayega, jo ki normal hai kyunki server abhi host hona baki hai.
+      alert("❌ Backend server se connect nahi ho paa raha hai. Abhi ise online host karna baki hai.");
+    }
+  }
+});
+</script>
+</body>
+</html>
